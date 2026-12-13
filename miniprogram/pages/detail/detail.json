@@ -1,0 +1,9 @@
+{
+  "usingComponents": {},
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "活动详情",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#FFE066",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

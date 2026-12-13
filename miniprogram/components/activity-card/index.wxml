@@ -1,0 +1,85 @@
+<view class="pass theme-{{theme}}" bindtap="onTap" hover-class="pass--hover" hover-stay-time="80">
+  <!-- 海报画框 -->
+  <view class="stage" style="background:{{activity.gradient}}">
+    <image
+      wx:if="{{activity.cover && !coverFailed}}"
+      class="stage__img"
+      src="{{activity.cover}}"
+      mode="aspectFill"
+      lazy-load
+      binderror="onCoverError"
+    />
+    <view wx:if="{{activity.cover && !coverFailed}}" class="stage__scrim"></view>
+
+    <block wx:if="{{!activity.cover || coverFailed}}">
+      <text class="stage__watermark">{{activity.categoryCode}}</text>
+      <text class="stage__initial">{{activity.initial}}</text>
+    </block>
+
+    <!-- 左上角磨砂日历牌 -->
+    <view class="date-pill">
+      <text class="date-pill__month">{{activity.monthShort}}</text>
+      <text class="date-pill__day">{{activity.dayNum}}</text>
+    </view>
+
+    <!-- 右上角动态状态胶囊 -->
+    <view class="status-pill status-pill--{{activity.status}}">
+      <view wx:if="{{activity.status === 'signup'}}" class="live-dot"></view>
+      <text>{{activity.statusText}}</text>
+    </view>
+
+    <!-- 底部悬浮元标签 -->
+    <view class="stage__bottom">
+      <view class="stage__chips">
+        <text class="glass-chip">{{activity.categoryName}}</text>
+        <text wx:if="{{activity.groupLabel}}" class="glass-chip">{{activity.groupLabel}}</text>
+      </view>
+      <text wx:if="{{activity.distanceText}}" class="dist-chip">{{activity.distanceText}}</text>
+    </view>
+  </view>
+
+  <!-- 票面主体 -->
+  <view class="body">
+    <view class="title ellipsis-2">{{activity.title}}</view>
+
+    <view class="meta">
+      <view class="meta__item">
+        <view class="meta__dot meta__dot--time"></view>
+        <text class="meta__text ellipsis">{{activity.startText}} · {{activity.clockText}}</text>
+      </view>
+      <view class="meta__item">
+        <view class="meta__dot meta__dot--loc"></view>
+        <text class="meta__text ellipsis">{{activity.location || '地点待定'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 实体票券裁切打孔线 -->
+  <view class="divider">
+    <view class="divider__notch divider__notch--l"></view>
+    <view class="divider__dash"></view>
+    <view class="divider__notch divider__notch--r"></view>
+  </view>
+
+  <!-- 票根进度与入口 -->
+  <view class="stub">
+    <view class="stub__left">
+      <view class="stub__nums">
+        <text class="stub__count">{{activity.joinCount}}</text>
+        <text class="stub__cap">/ {{activity.capacity > 0 ? activity.capacity : '不限'}} 人</text>
+        <text class="stub__rem">{{activity.remainingText}}</text>
+      </view>
+      <view class="bar">
+        <view
+          class="bar__fill"
+          style="width:{{activity.capacity > 0 ? activity.percent : (activity.joinCount > 0 ? 36 : 8)}}%; background:{{activity.accentColor}}"
+        ></view>
+      </view>
+    </view>
+
+    <view class="stub__cta">
+      <text>详情</text>
+      <text class="stub__arrow">→</text>
+    </view>
+  </view>
+</view>

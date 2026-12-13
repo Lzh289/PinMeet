@@ -1,0 +1,905 @@
+.page {
+  padding-bottom: calc(194rpx + env(safe-area-inset-bottom));
+}
+
+.hint {
+  padding: 280rpx 40rpx;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #3F3F46;
+}
+
+/* ------------------------- 黑框白底悬浮返回胶囊 ------------------------- */
+.nav-back {
+  position: fixed;
+  left: 28rpx;
+  z-index: 60;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3rpx solid #18181B;
+  box-shadow: 4rpx 4rpx 0 #18181B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181B;
+}
+
+.nav-back__ico {
+  font-size: 42rpx;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+/* ------------------------- 骨架屏 ------------------------- */
+.sk-hero {
+  height: 460rpx;
+  border-radius: 0;
+  border-bottom: 4rpx solid #18181B;
+}
+
+.sk-body {
+  padding: 36rpx 28rpx;
+}
+
+.sk-title {
+  height: 48rpx;
+  width: 78%;
+}
+
+.sk-gauge {
+  height: 112rpx;
+  margin-top: 28rpx;
+  border-radius: 24rpx;
+}
+
+.sk-bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.sk-tile {
+  height: 120rpx;
+  border-radius: 22rpx;
+}
+
+/* ------------------------- 全幅波普海报 ------------------------- */
+.hero {
+  position: relative;
+  height: 500rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 4rpx solid #18181B;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.14) 0%, rgba(24, 24, 27, 0.04) 45%, rgba(24, 24, 27, 0.44) 100%);
+}
+
+.hero__code {
+  position: absolute;
+  right: 34rpx;
+  bottom: 100rpx;
+  font-size: 132rpx;
+  font-weight: 900;
+  letter-spacing: 8rpx;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.hero__initial {
+  position: relative;
+  font-size: 200rpx;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.hero__meta {
+  position: absolute;
+  left: 28rpx;
+  right: 28rpx;
+  bottom: 84rpx;
+  z-index: 2;
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 46rpx;
+  padding: 0 20rpx;
+  border-radius: 23rpx;
+  background: #FFFFFF;
+  border: 2.5rpx solid #18181B;
+  box-shadow: 4rpx 4rpx 0 #18181B;
+  color: #18181B;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.hero-pill--status {
+  background: #00B86B;
+  color: #FFFFFF;
+}
+
+.live-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: #FFE066;
+  border: 2rpx solid #18181B;
+  animation: liveBlink 1.8s infinite ease-in-out;
+}
+
+/* ------------------------- 主画布（黑框白底立体卡片） ------------------------- */
+.main {
+  position: relative;
+  z-index: 4;
+  margin-top: -52rpx;
+  padding: 0 24rpx;
+}
+
+.card-block {
+  margin-bottom: 26rpx;
+  padding: 34rpx 30rpx;
+  background: #FFFFFF;
+  border-radius: 34rpx;
+  border: 3.5rpx solid #18181B;
+  box-shadow: 8rpx 8rpx 0 #18181B;
+  animation: stickerPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-block--first {
+  border-radius: 38rpx 38rpx 34rpx 34rpx;
+}
+
+.title {
+  font-size: 42rpx;
+  font-weight: 900;
+  line-height: 1.32;
+  color: #18181B;
+  letter-spacing: -0.5rpx;
+}
+
+/* 席位仪表盘（黑框暖白底替代纯黑块） */
+.gauge {
+  margin-top: 26rpx;
+  padding: 24rpx 26rpx;
+  border-radius: 24rpx;
+  background: #FFF8D6;
+  border: 3rpx solid #18181B;
+  box-shadow: 5rpx 5rpx 0 #18181B;
+}
+
+.gauge__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.gauge__nums {
+  display: flex;
+  align-items: baseline;
+}
+
+.gauge__count {
+  font-size: 42rpx;
+  font-weight: 900;
+  color: #FF4D2E;
+}
+
+.gauge__cap {
+  margin-left: 10rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #3F3F46;
+}
+
+.gauge__rem {
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  background: #FFFFFF;
+  border: 2.5rpx solid #18181B;
+  font-size: 21rpx;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.gauge__track {
+  margin-top: 16rpx;
+  height: 16rpx;
+  border-radius: 12rpx;
+  background: #FFFFFF;
+  border: 2.5rpx solid #18181B;
+  overflow: hidden;
+}
+
+.gauge__fill {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2x2 Bento 网格（黑框白底） */
+.bento {
+  margin-top: 24rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.bento__tile {
+  padding: 22rpx 22rpx;
+  border-radius: 22rpx;
+  background: #FFFFFF;
+  border: 2.5rpx solid #18181B;
+  box-shadow: 4rpx 4rpx 0 #18181B;
+  display: flex;
+  flex-direction: column;
+}
+
+.bento__tile--wide {
+  grid-column: span 2;
+  background: #EFF6FF;
+}
+
+.bento__label {
+  font-size: 19rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+  color: #2B59FF;
+}
+
+.bento__val {
+  margin-top: 10rpx;
+  font-size: 27rpx;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #18181B;
+}
+
+.bento__val--sm {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+/* 段落标题 */
+.sec__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sec__title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.sec__bar {
+  width: 12rpx;
+  height: 30rpx;
+  margin-right: 14rpx;
+  border-radius: 6rpx;
+  border: 2rpx solid #18181B;
+}
+
+.sec__title {
+  font-size: 32rpx;
+  font-weight: 900;
+  color: #18181B;
+}
+
+.sec__count {
+  margin-left: 12rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 18rpx;
+  background: #2B59FF;
+  border: 2.5rpx solid #18181B;
+  color: #FFFFFF;
+  font-size: 21rpx;
+  font-weight: 800;
+}
+
+.sec__more {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  background: #FFE066;
+  border: 2.5rpx solid #18181B;
+  box-shadow: 3rpx 3rpx 0 #18181B;
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.desc {
+  display: block;
+  margin-top: 22rpx;
+  font-size: 28rpx;
+  line-height: 1.85;
+  color: #27272A;
+  white-space: pre-wrap;
+}
+
+/* 参与者墙 */
+.avatars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14rpx;
+  margin-top: 26rpx;
+}
+
+.avatars__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: stickerPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.avatars__img {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 24rpx;
+  background: #FFE066;
+  border: 2.5rpx solid #18181B;
+  box-shadow: 3rpx 3rpx 0 #18181B;
+}
+
+.avatars__img--text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E0E7FF;
+  color: #18181B;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.avatars__name {
+  width: 100%;
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #3F3F46;
+  text-align: center;
+}
+
+.avatars__empty {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border-radius: 22rpx;
+  background: #FFFBEB;
+  border: 2.5rpx dashed #18181B;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #52525B;
+  text-align: center;
+}
+
+/* 撕票式社群通行证卡（高饱和克莱因蓝替代纯黑块） */
+.pass-state {
+  padding: 4rpx 16rpx;
+  border-radius: 18rpx;
+  background: #F4F4F5;
+  border: 2.5rpx solid #18181B;
+  font-size: 21rpx;
+  font-weight: 800;
+  color: #52525B;
+}
+
+.pass-state--on {
+  background: #00B86B;
+  color: #FFFFFF;
+}
+
+.vip-entry {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border-radius: 26rpx;
+  background: #2B59FF;
+  border: 3rpx solid #18181B;
+  box-shadow: 6rpx 6rpx 0 #18181B;
+  color: #FFFFFF;
+}
+
+.vip-entry__badge {
+  flex-shrink: 0;
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 20rpx;
+  background: #FFE066;
+  border: 2.5rpx solid #18181B;
+  color: #18181B;
+  font-size: 21rpx;
+  font-weight: 900;
+  letter-spacing: 1rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vip-entry__main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.vip-entry__title {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.vip-entry__desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.vip-entry__go {
+  flex-shrink: 0;
+  margin-left: 14rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 22rpx;
+  background: #FFFFFF;
+  border: 2.5rpx solid #18181B;
+  box-shadow: 3rpx 3rpx 0 #18181B;
+  color: #18181B;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.vip-locked {
+  margin-top: 24rpx;
+  padding: 26rpx;
+  border-radius: 24rpx;
+  background: #FFFBEB;
+  border: 2.5rpx dashed #18181B;
+}
+
+.vip-locked__tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 12rpx;
+  background: #FFE066;
+  border: 2rpx solid #18181B;
+  font-size: 19rpx;
+  font-weight: 900;
+  letter-spacing: 1rpx;
+  color: #18181B;
+}
+
+.vip-locked__text {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #3F3F46;
+}
+
+/* ------------------------- 黑框白底悬浮底部操作坞 ------------------------- */
+.dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 0 24rpx calc(20rpx + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 18rpx 16rpx 22rpx;
+  border-radius: 56rpx;
+  background: #FFFFFF;
+  border: 3.5rpx solid #18181B;
+  box-shadow: 8rpx 8rpx 0 #18181B;
+}
+
+.dock__side {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 18rpx;
+}
+
+.dock__orb {
+  position: relative;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3rpx solid #18181B;
+  box-shadow: 3rpx 3rpx 0 #18181B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock__orb--chat {
+  background: #FFE066;
+}
+
+.dock__ico {
+  font-size: 25rpx;
+  font-weight: 900;
+  color: #18181B;
+}
+
+.dock__badge {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 8rpx;
+  border-radius: 17rpx;
+  background: #FF4D2E;
+  color: #FFFFFF;
+  font-size: 19rpx;
+  font-weight: 800;
+  line-height: 30rpx;
+  text-align: center;
+  border: 2.5rpx solid #18181B;
+  animation: popBadge 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock__label {
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.dock__cta {
+  flex: 1;
+  height: 90rpx;
+}
+
+/* ------------------------- 报名抽屉 ------------------------- */
+.mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(24, 24, 27, 0.48);
+  animation: fadeMask 0.2s ease;
+}
+
+@keyframes fadeMask {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer {
+  width: 100%;
+  padding: 20rpx 36rpx calc(40rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 4rpx solid #18181B;
+  border-radius: 44rpx 44rpx 0 0;
+  animation: drawerUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes drawerUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.drawer__handle {
+  width: 76rpx;
+  height: 8rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 4rpx;
+  background: #18181B;
+}
+
+.drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.drawer__title {
+  font-size: 38rpx;
+  font-weight: 900;
+  color: #18181B;
+}
+
+.drawer__tip {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #52525B;
+}
+
+.drawer__close {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #FFE066;
+  border: 2.5rpx solid #18181B;
+  box-shadow: 3rpx 3rpx 0 #18181B;
+  color: #18181B;
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 48rpx;
+  text-align: center;
+}
+
+.field {
+  margin-top: 22rpx;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.req {
+  color: #FF4D2E;
+}
+
+.field__input {
+  height: 86rpx;
+  padding: 0 24rpx;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  border: 3rpx solid #18181B;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #18181B;
+}
+
+.field__textarea {
+  width: 100%;
+  min-height: 110rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  border: 3rpx solid #18181B;
+  font-size: 28rpx;
+  line-height: 1.55;
+  color: #18181B;
+}
+
+.ph {
+  color: #A1A1AA;
+  font-weight: 500;
+}
+
+.drawer__submit {
+  margin-top: 36rpx;
+}
+
+/* ================================================================== */
+/* 极光光感主题覆盖（.theme-aurora）                                    */
+/* ================================================================== */
+.theme-aurora .nav-back {
+  background: rgba(15, 23, 42, 0.42);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1rpx solid rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.theme-aurora .hero {
+  border-bottom: none;
+}
+
+.theme-aurora .hero-pill {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1rpx solid rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.theme-aurora .hero-pill--status {
+  background: rgba(15, 23, 42, 0.68);
+}
+
+.theme-aurora .live-dot {
+  background: #34D399;
+  border: none;
+  box-shadow: 0 0 12rpx #34D399;
+}
+
+.theme-aurora .card-block {
+  border-radius: 36rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.04);
+  box-shadow: 0 14rpx 36rpx rgba(15, 23, 42, 0.05);
+}
+
+.theme-aurora .gauge {
+  background: #0F172A;
+  border: none;
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.theme-aurora .gauge__count {
+  color: #34D399;
+}
+
+.theme-aurora .gauge__cap {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 400;
+}
+
+.theme-aurora .gauge__rem {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #FFFFFF;
+}
+
+.theme-aurora .gauge__track {
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+}
+
+.theme-aurora .bento__tile {
+  background: #F8FAFC;
+  border: 1rpx solid rgba(15, 23, 42, 0.04);
+  box-shadow: none;
+}
+
+.theme-aurora .bento__label {
+  color: #94A3B8;
+}
+
+.theme-aurora .sec__bar {
+  border: none;
+  width: 8rpx;
+}
+
+.theme-aurora .sec__count {
+  background: #0F172A;
+  border: none;
+}
+
+.theme-aurora .sec__more {
+  background: #F1F5F9;
+  border: none;
+  box-shadow: none;
+}
+
+.theme-aurora .avatars__img {
+  border: 2rpx solid #FFFFFF;
+  box-shadow: 0 6rpx 16rpx rgba(15, 23, 42, 0.08);
+}
+
+.theme-aurora .avatars__img--text {
+  background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%);
+  color: #0F172A;
+}
+
+.theme-aurora .avatars__empty,
+.theme-aurora .vip-locked {
+  background: #F8FAFC;
+  border: 2rpx dashed rgba(15, 23, 42, 0.1);
+}
+
+.theme-aurora .vip-locked__tag {
+  background: rgba(15, 23, 42, 0.08);
+  border: none;
+  color: #475569;
+}
+
+.theme-aurora .pass-state {
+  background: #F1F5F9;
+  border: none;
+  color: #64748B;
+}
+
+.theme-aurora .pass-state--on {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.theme-aurora .vip-entry {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  border: none;
+  box-shadow: none;
+}
+
+.theme-aurora .vip-entry__badge {
+  background: rgba(52, 211, 153, 0.18);
+  border: 1rpx solid rgba(52, 211, 153, 0.4);
+  color: #34D399;
+}
+
+.theme-aurora .vip-entry__go {
+  background: #34D399;
+  border: none;
+  box-shadow: none;
+  color: #0F172A;
+}
+
+.theme-aurora .dock {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(26px);
+  backdrop-filter: blur(26px);
+  border: 1rpx solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18rpx 44rpx rgba(15, 23, 42, 0.14);
+}
+
+.theme-aurora .dock__orb {
+  background: #F1F5F9;
+  border: none;
+  box-shadow: none;
+}
+
+.theme-aurora .dock__orb--chat {
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.theme-aurora .dock__orb--chat .dock__ico {
+  color: #047857;
+}
+
+.theme-aurora .dock__badge {
+  background: #FF5A36;
+  border-color: #FFFFFF;
+}
+
+.theme-aurora .drawer {
+  border-top: none;
+}
+
+.theme-aurora .drawer__handle {
+  background: #E2E8F0;
+}
+
+.theme-aurora .drawer__close {
+  background: #F1F5F9;
+  border: none;
+  box-shadow: none;
+  color: #64748B;
+}
+
+.theme-aurora .field__input,
+.theme-aurora .field__textarea {
+  background: #F8FAFC;
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+}

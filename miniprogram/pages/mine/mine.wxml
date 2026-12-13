@@ -1,0 +1,252 @@
+<view class="page theme-{{theme}}">
+  <!-- 顶部极光背景 + 个人曜石通行证卡 -->
+  <view class="header" style="padding-top:{{nav.statusBarHeight}}px">
+    <view class="header__blob header__blob--1"></view>
+    <view class="header__blob header__blob--2"></view>
+
+    <view class="nav-title" style="min-height:{{nav.navBarHeight}}px; padding-right:{{nav.capsuleRightPadding}}px">
+      <text class="nav-title__text">我的通行证</text>
+    </view>
+
+    <!-- 深色曜石通行证名片 -->
+    <view class="pass-card">
+      <view class="pass-card__glow"></view>
+      <view class="pass-card__top">
+        <text class="pass-card__code">MEMBER PASS</text>
+        <text class="pass-card__tag">ACTIVE</text>
+      </view>
+
+      <view class="profile">
+        <button
+          class="avatar-btn"
+          open-type="chooseAvatar"
+          bindchooseavatar="onChooseAvatar"
+          hover-class="is-press"
+        >
+          <image
+            wx:if="{{profile.avatarUrl}}"
+            class="avatar"
+            src="{{profile.avatarUrl}}"
+            mode="aspectFill"
+            binderror="onProfileAvatarError"
+          />
+          <view wx:else class="avatar avatar--text">{{initial}}</view>
+          <view class="avatar__badge">改</view>
+        </button>
+
+        <view class="profile__main">
+          <input
+            class="profile__nick"
+            type="nickname"
+            value="{{profile.nickName}}"
+            bindblur="onNickChange"
+            placeholder="点击填写昵称"
+            placeholder-class="profile__ph"
+            maxlength="20"
+          />
+          <view class="profile__tip">点击头像或昵称即可修改，将展示在报名与咨询中</view>
+        </view>
+      </view>
+
+      <!-- 通行证底部 3 栏数据砖 -->
+      <view class="metrics">
+        <view class="metric" data-tab="joined" bindtap="switchTab">
+          <text class="metric__num">{{counts.joined}}</text>
+          <text class="metric__label">我报名的</text>
+        </view>
+        <view class="metric__sep"></view>
+        <view class="metric" data-tab="created" bindtap="switchTab">
+          <text class="metric__num">{{counts.created}}</text>
+          <text class="metric__label">我发布的</text>
+        </view>
+        <view class="metric__sep"></view>
+        <view class="metric" data-tab="inquiries" bindtap="switchTab">
+          <view class="metric__num-wrap">
+            <text class="metric__num">{{counts.inquiries}}</text>
+            <view wx:if="{{inquiryUnread > 0}}" class="metric__dot"></view>
+          </view>
+          <text class="metric__label">咨询消息</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 双主题自主选择卡 -->
+    <view class="theme-box">
+      <view class="theme-box__label">界面风格</view>
+      <view class="theme-box__opts">
+        <view
+          class="theme-opt {{theme === 'pop' ? 'theme-opt--on' : ''}}"
+          data-theme="pop"
+          bindtap="onSelectTheme"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >
+          <view class="theme-opt__dots">
+            <view class="theme-opt__d" style="background:#FFE066"></view>
+            <view class="theme-opt__d" style="background:#FF4D2E"></view>
+          </view>
+          <text>波普海报</text>
+        </view>
+        <view
+          class="theme-opt {{theme === 'aurora' ? 'theme-opt--on' : ''}}"
+          data-theme="aurora"
+          bindtap="onSelectTheme"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >
+          <view class="theme-opt__dots">
+            <view class="theme-opt__d" style="background:#0F172A"></view>
+            <view class="theme-opt__d" style="background:#10B981"></view>
+          </view>
+          <text>极光光感</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 三栏弹簧滑块切换器 -->
+  <view class="tabs-wrap">
+    <view class="tabs">
+      <view class="tabs__thumb" style="transform:translateX({{tabIndex * 100}}%)"></view>
+      <view
+        class="tabs__item {{tab === 'joined' ? 'tabs__item--active' : ''}}"
+        data-tab="joined"
+        bindtap="switchTab"
+      >我报名的</view>
+      <view
+        class="tabs__item {{tab === 'created' ? 'tabs__item--active' : ''}}"
+        data-tab="created"
+        bindtap="switchTab"
+      >我发布的</view>
+      <view
+        class="tabs__item {{tab === 'inquiries' ? 'tabs__item--active' : ''}}"
+        data-tab="inquiries"
+        bindtap="switchTab"
+      >
+        <text>咨询消息</text>
+        <text wx:if="{{inquiryUnread > 0}}" class="tabs__badge">
+          {{inquiryUnread > 99 ? '99+' : inquiryUnread}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view wx:if="{{!current.length && loading}}" class="sk-list">
+    <view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="sk-row">
+      <view class="sk sk-row__ava"></view>
+      <view class="sk-row__body">
+        <view class="sk sk-row__l1"></view>
+        <view class="sk sk-row__l2"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动票根列表（我报名的 / 我发布的） -->
+  <view wx:if="{{tab !== 'inquiries' && current.length}}" class="list">
+    <view
+      wx:for="{{current}}"
+      wx:key="_id"
+      class="ticket-row"
+      style="animation-delay:{{index % 8 * 45}}ms"
+      data-id="{{item._id}}"
+      bindtap="goDetail"
+      hover-class="is-press"
+      hover-stay-time="60"
+    >
+      <view class="ticket-row__cover" style="background:{{item.gradient}}">
+        <text class="ticket-row__day">{{item.dayNum}}</text>
+        <text class="ticket-row__month">{{item.monthShort}}</text>
+      </view>
+
+      <view class="ticket-row__main">
+        <view class="ticket-row__title ellipsis">{{item.title}}</view>
+        <view class="ticket-row__meta ellipsis">{{item.startText}} · {{item.location || '地点待定'}}</view>
+        <view class="ticket-row__foot">
+          <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+          <text class="ticket-row__count">{{item.joinCount}} 人已报名</text>
+        </view>
+      </view>
+
+      <text class="ticket-row__arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 咨询消息列表 -->
+  <view wx:if="{{tab === 'inquiries' && current.length}}" class="list">
+    <view
+      wx:for="{{current}}"
+      wx:key="_id"
+      class="inq-card"
+      style="animation-delay:{{index % 8 * 45}}ms"
+      data-id="{{item._id}}"
+      data-activity-id="{{item.activityId}}"
+      bindtap="goInquiryChat"
+      hover-class="is-press"
+      hover-stay-time="60"
+    >
+      <view class="inq-card__ava-wrap">
+        <image
+          wx:if="{{item.peerAvatar}}"
+          class="inq-card__ava"
+          src="{{item.peerAvatar}}"
+          mode="aspectFill"
+          lazy-load
+          data-index="{{index}}"
+          binderror="onPeerAvatarError"
+        />
+        <view wx:else class="inq-card__ava inq-card__ava--text">{{item.initial}}</view>
+        <text wx:if="{{item.unread > 0}}" class="inq-card__badge">
+          {{item.unread > 99 ? '99+' : item.unread}}
+        </text>
+      </view>
+
+      <view class="inq-card__main">
+        <view class="inq-card__top">
+          <view class="inq-card__name-row">
+            <text class="inq-card__name ellipsis">{{item.peerName}}</text>
+            <text class="inq-card__role {{item.isCreator ? '' : 'inq-card__role--host'}}">
+              {{item.peerBadge}}
+            </text>
+          </view>
+          <text class="inq-card__time">{{item.timeText}}</text>
+        </view>
+        <view class="inq-card__msg ellipsis">{{item.lastMessage || '点击查看咨询记录'}}</view>
+        <view class="inq-card__act ellipsis">{{item.activityTitle}}</view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{!current.length && !loading && tab === 'joined'}}"
+    theme="{{theme}}"
+    icon="🎟"
+    title="还没有报名任何活动"
+    desc="去活动广场逛逛，领取你的第一张活动票券"
+  />
+
+  <empty-state
+    wx:if="{{!current.length && !loading && tab === 'created'}}"
+    theme="{{theme}}"
+    icon="✦"
+    title="还没有发起过活动"
+    desc="点击下方中央 + 号，发起你的第一场活动"
+  />
+
+  <empty-state
+    wx:if="{{!current.length && !loading && tab === 'inquiries'}}"
+    theme="{{theme}}"
+    icon="💬"
+    title="还没有咨询记录"
+    desc="报名前对活动有疑问，可在详情页点击「咨询」直接私信发起人"
+  />
+
+  <view wx:if="{{!current.length && !loading}}" class="cta">
+    <view
+      class="cta__btn"
+      bindtap="goIndex"
+      hover-class="is-press"
+      hover-stay-time="60"
+    >去探索活动 →</view>
+  </view>
+</view>

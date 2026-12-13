@@ -1,0 +1,286 @@
+<view class="page theme-{{theme}}">
+  <!-- 实时海报预览舞台 -->
+  <view class="preview" style="background:{{previewGradient}}">
+    <image wx:if="{{form.cover}}" class="preview__img" src="{{form.cover}}" mode="aspectFill" />
+    <view class="preview__scrim"></view>
+
+    <view class="preview__top">
+      <text class="preview__badge">LIVE PREVIEW · {{previewCategoryName}}</text>
+      <view class="preview__actions">
+        <view
+          wx:if="{{form.cover}}"
+          class="preview__btn"
+          catchtap="removeCover"
+          hover-class="is-press"
+        >移除封面</view>
+        <view
+          class="preview__btn preview__btn--solid"
+          bindtap="chooseCover"
+          hover-class="is-press"
+        >{{form.cover ? '更换封面' : '＋ 上传封面'}}</view>
+      </view>
+    </view>
+
+    <view class="preview__bottom">
+      <view class="preview__title ellipsis-2">{{form.title || '给你的活动起一个吸引人的名字'}}</view>
+      <view class="preview__meta ellipsis">
+        {{form.startDate}} {{form.startTime}} · {{form.location || '地点待定'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 01 核心主题 -->
+  <view class="card step">
+    <view class="step__head">
+      <text class="step__num">01</text>
+      <text class="step__title">核心主题</text>
+    </view>
+
+    <view class="group">
+      <view class="group__label">活动名称 <text class="req">*</text></view>
+      <input
+        class="group__input group__input--lg"
+        value="{{form.title}}"
+        data-field="title"
+        bindinput="onField"
+        placeholder="比如「周末羽毛球友谊赛」"
+        placeholder-class="ph"
+        maxlength="40"
+      />
+    </view>
+
+    <view class="group">
+      <view class="group__label">选择分类</view>
+      <view class="chips">
+        <view
+          wx:for="{{categories}}"
+          wx:key="key"
+          class="chip {{form.category === item.key ? 'chip--active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onCategory"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >
+          <view class="chip__dot" style="background:{{item.accent}}"></view>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="group group--last">
+      <view class="group__label">主办方 / 发起人署名</view>
+      <input
+        class="group__input"
+        value="{{form.organizer}}"
+        data-field="organizer"
+        bindinput="onField"
+        placeholder="选填，比如「校学生会文艺部」"
+        placeholder-class="ph"
+        maxlength="30"
+      />
+    </view>
+  </view>
+
+  <!-- 02 时间与席位 -->
+  <view class="card step">
+    <view class="step__head">
+      <text class="step__num">02</text>
+      <text class="step__title">时间与席位</text>
+    </view>
+
+    <view class="row">
+      <text class="row__label">开始时间 <text class="req">*</text></text>
+      <view class="row__control">
+        <picker mode="date" value="{{form.startDate}}" data-field="startDate" bindchange="onPicker">
+          <view class="picker">{{form.startDate}}</view>
+        </picker>
+        <picker mode="time" value="{{form.startTime}}" data-field="startTime" bindchange="onPicker">
+          <view class="picker">{{form.startTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="row">
+      <text class="row__label">结束时间</text>
+      <view class="row__control">
+        <picker mode="date" value="{{form.endDate}}" data-field="endDate" bindchange="onPicker">
+          <view class="picker">{{form.endDate}}</view>
+        </picker>
+        <picker mode="time" value="{{form.endTime}}" data-field="endTime" bindchange="onPicker">
+          <view class="picker">{{form.endTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="row">
+      <text class="row__label">报名截止</text>
+      <view class="row__control">
+        <picker mode="date" value="{{form.deadlineDate}}" data-field="deadlineDate" bindchange="onPicker">
+          <view class="picker">{{form.deadlineDate}}</view>
+        </picker>
+        <picker mode="time" value="{{form.deadlineTime}}" data-field="deadlineTime" bindchange="onPicker">
+          <view class="picker">{{form.deadlineTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="row row--last">
+      <text class="row__label">人数上限</text>
+      <view class="row__control">
+        <input
+          class="cap-input"
+          type="number"
+          value="{{form.capacity}}"
+          data-field="capacity"
+          bindinput="onField"
+          placeholder="留空不限"
+          placeholder-class="ph"
+          maxlength="6"
+        />
+        <text class="unit">人</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 03 地点与地理围栏 -->
+  <view class="card step">
+    <view class="step__head">
+      <text class="step__num">03</text>
+      <text class="step__title">地点与可见范围</text>
+    </view>
+
+    <view class="group">
+      <view class="group__label">活动地点</view>
+      <view class="loc-input-row">
+        <input
+          class="group__input group__input--flex"
+          value="{{form.location}}"
+          data-field="location"
+          bindinput="onField"
+          placeholder="输入地点，或点击右侧地图选点"
+          placeholder-class="ph"
+          maxlength="60"
+        />
+        <view
+          class="loc-pick-btn"
+          bindtap="chooseLocation"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >地图选点</view>
+      </view>
+      <view class="loc-tip-row">
+        <view class="loc-tip {{form.latitude ? 'loc-tip--ok' : ''}}">
+          {{form.latitude ? '● 已锁定精准坐标，支持地理围栏筛选' : '在地图选点后会记录坐标，用于按距离筛选'}}
+        </view>
+        <text wx:if="{{form.latitude}}" class="loc-clear" bindtap="clearGeo">清除坐标</text>
+      </view>
+    </view>
+
+    <view class="group group--last">
+      <view class="fence">
+        <view class="fence__info">
+          <view class="group__label">地理可见围栏</view>
+          <view class="fence__desc">{{visibilityHint}}</view>
+        </view>
+
+        <!-- 动态脉冲雷达可视仪 -->
+        <view class="radar-viz {{radiusLevel > 0 ? 'radar-viz--active' : ''}}">
+          <view
+            class="radar-viz__ring radar-viz__ring--outer"
+            style="transform:scale({{radiusLevel > 0 ? 0.55 + radiusLevel * 0.09 : 1}})"
+          ></view>
+          <view
+            class="radar-viz__ring radar-viz__ring--mid"
+            style="transform:scale({{radiusLevel > 0 ? 0.45 + radiusLevel * 0.08 : 0.7}})"
+          ></view>
+          <view wx:if="{{radiusLevel > 0}}" class="radar-viz__ping"></view>
+          <view class="radar-viz__core"></view>
+        </view>
+      </view>
+
+      <view class="chips">
+        <view
+          wx:for="{{visibilityOptions}}"
+          wx:key="value"
+          class="chip {{form.visibilityRadius === item.value ? 'chip--active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onVisibility"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 04 社群与详情 -->
+  <view class="card step">
+    <view class="step__head">
+      <text class="step__num">04</text>
+      <text class="step__title">社群与活动详情</text>
+    </view>
+
+    <view class="group">
+      <view class="group__label">报名后社群形式</view>
+      <view class="chips">
+        <view
+          wx:for="{{groupOptions}}"
+          wx:key="value"
+          class="chip {{form.groupType === item.value ? 'chip--active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onGroupType"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >{{item.name}}</view>
+      </view>
+
+      <view wx:if="{{form.groupType === 'qrcode'}}" class="qr">
+        <view wx:if="{{form.groupQrcode}}" class="qr__preview">
+          <image class="qr__img" src="{{form.groupQrcode}}" mode="aspectFit" />
+          <view class="qr__del" catchtap="removeGroupQrcode">×</view>
+        </view>
+
+        <view
+          wx:else
+          class="qr__add"
+          bindtap="chooseGroupQrcode"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >
+          <text class="qr__plus">＋</text>
+          <text class="qr__text">上传微信群二维码</text>
+        </view>
+
+        <view class="tip-line">仅报名成功后解锁可见；建议上传群活码或定期更新</view>
+      </view>
+
+      <view wx:if="{{form.groupType === 'chat'}}" class="tip-line">
+        报名成功后可进入活动内专属群聊；报名前参与者仍可通过「咨询」与你 1 对 1 沟通
+      </view>
+    </view>
+
+    <view class="group group--last">
+      <view class="group__label">活动介绍</view>
+      <textarea
+        class="group__textarea"
+        value="{{form.description}}"
+        data-field="description"
+        bindinput="onField"
+        placeholder="聊聊活动内容、集合方式、需要携带的装备或注意事项…"
+        placeholder-class="ph"
+        maxlength="800"
+        auto-height
+      />
+      <view class="counter">{{form.description.length}} / 800</view>
+    </view>
+  </view>
+
+  <button
+    class="btn btn-primary submit {{submitting ? 'btn-disabled' : ''}}"
+    bindtap="submit"
+    hover-class="{{submitting ? 'none' : 'is-press-btn'}}"
+  >
+    {{submitting ? '正在发布…' : '发布活动并生成票券'}}
+  </button>
+
+  <view class="tips">发布后可在「我的 - 我发布的」查看名单与回复咨询</view>
+</view>

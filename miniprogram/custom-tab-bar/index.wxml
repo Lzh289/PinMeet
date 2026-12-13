@@ -1,0 +1,51 @@
+<view class="dock-wrap theme-{{theme}}">
+  <view class="dock">
+    <!-- 探索 -->
+    <view
+      class="dock__item {{selected === 0 ? 'dock__item--active' : ''}}"
+      data-index="0"
+      bindtap="onSwitch"
+      hover-class="dock__press"
+      hover-stay-time="60"
+    >
+      <view class="ico-explore">
+        <view class="ico-explore__ring"></view>
+        <view class="ico-explore__needle"></view>
+      </view>
+      <text class="dock__label">探索</text>
+    </view>
+
+    <!-- 中央发光发起球 -->
+    <view
+      class="dock__center {{selected === 1 ? 'dock__center--active' : ''}}"
+      data-index="1"
+      bindtap="onSwitch"
+      hover-class="dock__orb-press"
+      hover-stay-time="80"
+    >
+      <view class="orb__aura"></view>
+      <view class="orb">
+        <view class="orb__bar orb__bar--h"></view>
+        <view class="orb__bar orb__bar--v"></view>
+      </view>
+    </view>
+
+    <!-- 我的 -->
+    <view
+      class="dock__item {{selected === 2 ? 'dock__item--active' : ''}}"
+      data-index="2"
+      bindtap="onSwitch"
+      hover-class="dock__press"
+      hover-stay-time="60"
+    >
+      <view class="ico-mine-wrap">
+        <view class="ico-mine">
+          <view class="ico-mine__head"></view>
+          <view class="ico-mine__body"></view>
+        </view>
+        <view wx:if="{{unread > 0}}" class="dock__dot"></view>
+      </view>
+      <text class="dock__label">我的</text>
+    </view>
+  </view>
+</view>

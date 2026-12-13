@@ -1,0 +1,65 @@
+<view class="page theme-{{theme}}">
+  <!-- 深曜石概览卡 -->
+  <view class="summary">
+    <view class="summary__glow"></view>
+    <view class="summary__eyebrow">ATTENDEE ROSTER</view>
+    <view class="summary__count">
+      <text class="summary__num">{{total}}</text>
+      <text class="summary__unit">位同行伙伴</text>
+    </view>
+    <view class="summary__title ellipsis-2">{{title}}</view>
+    <view wx:if="{{isCreator}}" class="summary__tip">你是这场活动的发起人，可查看报名者的手机号与备注</view>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view wx:if="{{!list.length && loading}}" class="sk-list">
+    <view wx:for="{{[1, 2, 3, 4]}}" wx:key="*this" class="sk-item">
+      <view class="sk sk-item__ava"></view>
+      <view class="sk-item__main">
+        <view class="sk sk-item__l1"></view>
+        <view class="sk sk-item__l2"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 伙伴列表 -->
+  <view wx:if="{{list.length}}" class="list">
+    <view
+      wx:for="{{list}}"
+      wx:key="_id"
+      class="item"
+      style="animation-delay:{{index % 10 * 40}}ms"
+    >
+      <view class="item__rank">{{item.index}}</view>
+
+      <image
+        wx:if="{{item.avatarUrl}}"
+        class="item__avatar"
+        src="{{item.avatarUrl}}"
+        mode="aspectFill"
+        lazy-load
+        data-index="{{index}}"
+        binderror="onAvatarError"
+      />
+      <view wx:else class="item__avatar item__avatar--text">{{item.initial}}</view>
+
+      <view class="item__main">
+        <view class="item__name-row">
+          <text class="item__name">{{item.name}}</text>
+          <text wx:if="{{item.isMe}}" class="item__me">我</text>
+        </view>
+        <view class="item__time">{{item.timeText}} 报名</view>
+        <view wx:if="{{item.remark}}" class="item__remark">备注：{{item.remark}}</view>
+        <view wx:if="{{(isCreator || item.isMe) && item.phone}}" class="item__phone">{{item.phone}}</view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{!loading && !list.length}}"
+    theme="{{theme}}"
+    icon="✦"
+    title="还没有人报名"
+    desc="把活动分享出去，邀请朋友一起来吧"
+  />
+</view>

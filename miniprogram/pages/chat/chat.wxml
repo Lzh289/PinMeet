@@ -1,0 +1,106 @@
+<view class="page theme-{{theme}}">
+  <!-- 无权限 / 出错 -->
+  <view wx:if="{{error}}" class="error">
+    <view class="error__orb">🔒</view>
+    <view class="error__title">{{error}}</view>
+    <view class="error__desc">
+      {{mode === 'inquiry' ? '返回活动详情重试' : '返回活动详情，报名成功后即可加入'}}
+    </view>
+  </view>
+
+  <block wx:else>
+    <!-- 1v1 咨询悬浮毛玻璃活动票条 -->
+    <view wx:if="{{mode === 'inquiry' && activity}}" class="act-bar-wrap">
+      <view
+        class="act-bar"
+        bindtap="goActivity"
+        hover-class="is-press"
+        hover-stay-time="60"
+      >
+        <view class="act-bar__swatch" style="background:{{activity.gradient}}">{{activity.initial}}</view>
+        <view class="act-bar__main">
+          <view class="act-bar__title ellipsis">{{activity.title}}</view>
+          <view class="act-bar__tags">
+            <text class="tag {{activity.statusClass}} act-bar__tag">{{activity.statusText}}</text>
+            <text wx:if="{{isCreator}}" class="act-bar__peer {{userJoined ? 'act-bar__peer--on' : ''}}">
+              {{userJoined ? '对方已报名' : '对方未报名'}}
+            </text>
+          </view>
+        </view>
+        <view class="act-bar__link">
+          {{!isCreator && !userJoined && activity.canJoin ? '去报名 →' : '看活动 →'}}
+        </view>
+      </view>
+    </view>
+
+    <scroll-view
+      class="chat"
+      scroll-y
+      scroll-into-view="{{scrollInto}}"
+      scroll-with-animation
+      bindscroll="onScroll"
+      bindscrolltolower="onScrollToLower"
+    >
+      <view class="chat__hint">
+        <text class="chat__hint-pill">
+          {{mode === 'inquiry' ? '报名前 1 对 1 私密咨询 · 仅双方可见' : '活动专属群聊 · 仅报名成员可见'}}
+        </text>
+      </view>
+
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        id="msg-{{item._id}}"
+        class="msg {{item.mine ? 'msg--mine' : ''}}"
+      >
+        <image
+          wx:if="{{item.avatarUrl}}"
+          class="msg__avatar"
+          src="{{item.avatarUrl}}"
+          mode="aspectFill"
+          lazy-load
+          data-index="{{index}}"
+          binderror="onAvatarError"
+        />
+        <view wx:else class="msg__avatar msg__avatar--text">{{item.initial}}</view>
+
+        <view class="msg__body">
+          <view class="msg__meta">
+            <text class="msg__name">{{item.mine ? '我' : item.name}}</text>
+            <text wx:if="{{item.roleTag}}" class="msg__role">{{item.roleTag}}</text>
+            <text class="msg__time">{{item.timeText}}</text>
+          </view>
+          <view class="msg__bubble">{{item.content}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{!list.length && !loading}}" class="chat__empty">
+        {{mode === 'inquiry' ? '还没有消息，直接向发起人提问吧（如活动要求、装备、时间等）' : '还没有人说话，来打个招呼吧'}}
+      </view>
+
+      <view wx:if="{{loading}}" class="chat__empty">
+        {{mode === 'inquiry' ? '正在连接咨询会话…' : '正在进入活动群聊…'}}
+      </view>
+    </scroll-view>
+
+    <view class="composer">
+      <input
+        class="composer__input"
+        value="{{input}}"
+        bindinput="onInput"
+        bindconfirm="send"
+        confirm-type="send"
+        placeholder="{{mode === 'inquiry' ? '向对方发私信…' : '说点什么…'}}"
+        placeholder-class="composer__ph"
+        cursor-spacing="24"
+        maxlength="500"
+      />
+      <view
+        class="composer__send {{input ? 'composer__send--on' : ''}}"
+        bindtap="send"
+        hover-class="{{input ? 'is-press' : 'none'}}"
+        hover-stay-time="60"
+      >发送</view>
+    </view>
+  </block>
+</view>

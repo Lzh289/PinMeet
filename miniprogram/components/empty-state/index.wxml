@@ -1,0 +1,10 @@
+<view class="empty theme-{{theme}}">
+  <view class="empty__stage">
+    <view class="empty__halo"></view>
+    <view class="empty__orb">
+      <text class="empty__icon">{{icon}}</text>
+    </view>
+  </view>
+  <view class="empty__title">{{title}}</view>
+  <view wx:if="{{desc}}" class="empty__desc">{{desc}}</view>
+</view>

@@ -1,0 +1,80 @@
+.empty {
+  padding: 96rpx 48rpx 72rpx;
+  text-align: center;
+}
+
+.empty__stage {
+  position: relative;
+  width: 152rpx;
+  height: 152rpx;
+  margin: 0 auto 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty__halo {
+  position: absolute;
+  inset: 10rpx;
+  border-radius: 38rpx;
+  background: #2B59FF;
+  border: 3rpx solid #18181B;
+  transform: rotate(10deg);
+}
+
+.empty__orb {
+  position: relative;
+  width: 124rpx;
+  height: 124rpx;
+  border-radius: 34rpx;
+  background: #FFFFFF;
+  border: 3.5rpx solid #18181B;
+  box-shadow: 6rpx 6rpx 0 #18181B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatBob 3.2s infinite ease-in-out;
+}
+
+.empty__icon {
+  font-size: 50rpx;
+  line-height: 1;
+}
+
+.empty__title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.empty__desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #3F3F46;
+}
+
+/* ---------- 极光光感主题覆盖 ---------- */
+.theme-aurora .empty__halo {
+  inset: 0;
+  border-radius: 50%;
+  border: none;
+  transform: none;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(79, 70, 229, 0.08) 55%, transparent 74%);
+}
+
+.theme-aurora .empty__orb {
+  border-radius: 40rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2rpx solid #FFFFFF;
+  box-shadow: 0 18rpx 38rpx rgba(15, 23, 42, 0.08);
+}
+
+.theme-aurora .empty__title {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.theme-aurora .empty__desc {
+  color: #94A3B8;
+}

@@ -1,0 +1,78 @@
+<view class="page theme-{{theme}}">
+  <!-- 深曜石概览卡 -->
+  <view class="summary">
+    <view class="summary__glow"></view>
+    <view class="summary__eyebrow">PRE-SIGNUP INBOX</view>
+    <view class="summary__count">
+      <text class="summary__num">{{total}}</text>
+      <text class="summary__unit">位咨询者</text>
+      <text wx:if="{{unreadTotal > 0}}" class="summary__unread">{{unreadTotal}} 条未读</text>
+    </view>
+    <view class="summary__title ellipsis-2">{{title}}</view>
+    <view class="summary__tip">点击进入 1 对 1 私聊，回复后对方在「我的 - 咨询消息」立即收到</view>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view wx:if="{{!list.length && loading}}" class="sk-list">
+    <view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="sk-item">
+      <view class="sk sk-item__ava"></view>
+      <view class="sk-item__main">
+        <view class="sk sk-item__l1"></view>
+        <view class="sk sk-item__l2"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 会话卡片列表 -->
+  <view wx:if="{{list.length}}" class="list">
+    <view
+      wx:for="{{list}}"
+      wx:key="_id"
+      class="item"
+      style="animation-delay:{{index % 10 * 45}}ms"
+      data-id="{{item._id}}"
+      bindtap="goChat"
+      hover-class="is-press"
+      hover-stay-time="60"
+    >
+      <view class="item__avatar-wrap">
+        <image
+          wx:if="{{item.peerAvatar}}"
+          class="item__avatar"
+          src="{{item.peerAvatar}}"
+          mode="aspectFill"
+          lazy-load
+          data-index="{{index}}"
+          binderror="onAvatarError"
+        />
+        <view wx:else class="item__avatar item__avatar--text">{{item.initial}}</view>
+        <text wx:if="{{item.unread > 0}}" class="item__badge">
+          {{item.unread > 99 ? '99+' : item.unread}}
+        </text>
+      </view>
+
+      <view class="item__main">
+        <view class="item__top">
+          <view class="item__name-row">
+            <text class="item__name ellipsis">{{item.peerName}}</text>
+            <text class="item__status {{item.userJoined ? 'item__status--on' : ''}}">
+              {{item.userJoined ? '已报名' : '未报名'}}
+            </text>
+          </view>
+          <text class="item__time">{{item.timeText}}</text>
+        </view>
+        <view class="item__msg ellipsis">{{item.lastMessage || '点击查看咨询记录'}}</view>
+      </view>
+
+      <text class="item__arrow">→</text>
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{!loading && !list.length}}"
+    theme="{{theme}}"
+    icon="💬"
+    title="还没有收到咨询"
+    desc="参与者报名前如果有疑问，私信会出现在这里"
+  />
+</view>

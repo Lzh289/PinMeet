@@ -1,0 +1,143 @@
+<view class="page theme-{{theme}}">
+  <!-- 顶部动态极光流体舞台 -->
+  <view class="aurora" style="padding-top:{{nav.statusBarHeight}}px">
+    <view class="aurora__blob aurora__blob--1"></view>
+    <view class="aurora__blob aurora__blob--2"></view>
+    <view class="aurora__blob aurora__blob--3"></view>
+
+    <!-- 杂志感品牌顶栏（自动避让右上角微信胶囊） -->
+    <view class="brand" style="min-height:{{nav.navBarHeight}}px; padding-right:{{nav.capsuleRightPadding}}px">
+      <view class="brand__eyebrow">
+        <view class="brand__dot"></view>
+        <text>LIVE EVENTS</text>
+      </view>
+      <view
+        class="theme-pill"
+        bindtap="onToggleTheme"
+        hover-class="is-press"
+        hover-stay-time="60"
+      >
+        <view class="theme-pill__dot"></view>
+        <text>{{theme === 'pop' ? '切极光' : '切波普'}}</text>
+      </view>
+    </view>
+
+    <view class="hero">
+      <view class="hero__head">
+        <view class="hero__title">探索附近好活动</view>
+        <view class="hero__badge">
+          <text class="hero__badge-num">{{total}}</text>
+          <text class="hero__badge-unit">场</text>
+        </view>
+      </view>
+      <view class="hero__sub">看看大家都在玩什么，报名前还能直接聊</view>
+
+      <!-- 磨砂搜索舱 -->
+      <view class="search">
+        <view class="search__ico">
+          <view class="search__circle"></view>
+          <view class="search__handle"></view>
+        </view>
+        <input
+          class="search__input"
+          value="{{keyword}}"
+          bindinput="onKeyword"
+          placeholder="搜索活动名称、地点…"
+          placeholder-class="search__ph"
+          confirm-type="search"
+        />
+        <view
+          wx:if="{{keyword}}"
+          class="search__clear"
+          bindtap="clearKeyword"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >×</view>
+      </view>
+
+      <!-- 实时雷达定位舱 -->
+      <view
+        class="radar {{located ? 'radar--on' : ''}}"
+        bindtap="onLocate"
+        hover-class="radar--hover"
+        hover-stay-time="60"
+      >
+        <view class="radar__beacon">
+          <view wx:if="{{located && !locating}}" class="radar__ping"></view>
+          <view wx:if="{{locating}}" class="radar__spin"></view>
+          <view class="radar__core {{located ? 'radar__core--on' : ''}}"></view>
+        </view>
+        <text class="radar__text">
+          {{located ? '已开启地理围栏 · 附近活动优先呈现' : '开启定位，解锁附近限定可见活动'}}
+        </text>
+        <text class="radar__btn">{{locating ? '定位中' : (located ? '刷新' : '开启')}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类胶囊流 -->
+  <scroll-view class="cates" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="cates__inner">
+      <view
+        wx:for="{{categories}}"
+        wx:key="key"
+        class="cate {{category === item.key ? 'cate--active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onCategory"
+        hover-class="is-press"
+        hover-stay-time="60"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 统计 + 弹簧滑块分段器 -->
+  <view class="toolbar">
+    <text class="toolbar__total">共 {{total}} 场活动</text>
+    <view class="seg">
+      <view class="seg__thumb" style="transform:translateX({{statusIndex * 100}}%)"></view>
+      <view
+        wx:for="{{statusTabs}}"
+        wx:key="key"
+        class="seg__item {{status === item.key ? 'seg__item--active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onStatus"
+      >{{item.name}}</view>
+    </view>
+  </view>
+
+  <!-- 流光骨架屏 -->
+  <view wx:if="{{!list.length && !loaded}}" class="skeleton-list">
+    <view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="sk-card">
+      <view class="sk sk-card__cover"></view>
+      <view class="sk sk-card__title"></view>
+      <view class="sk sk-card__meta"></view>
+      <view class="sk-card__foot">
+        <view class="sk sk-card__bar"></view>
+        <view class="sk sk-card__btn"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 票券列表 -->
+  <view wx:if="{{list.length}}" class="list">
+    <view
+      wx:for="{{list}}"
+      wx:key="_id"
+      class="list__item"
+      style="animation-delay:{{index % 10 * 50}}ms"
+    >
+      <activity-card activity="{{item}}" theme="{{theme}}" bind:select="onCardTap" />
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{loaded && !list.length}}"
+    theme="{{theme}}"
+    icon="✦"
+    title="附近暂时还没有这类活动"
+    desc="换个关键词试试，或点下方中央 + 号发起第一场"
+  />
+
+  <view wx:if="{{list.length && loading}}" class="hint">正在发现更多活动…</view>
+  <view wx:if="{{list.length && !hasMore && !loading}}" class="hint">· 已展示全部活动 ·</view>
+</view>

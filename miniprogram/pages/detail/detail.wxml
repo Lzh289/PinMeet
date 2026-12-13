@@ -1,0 +1,328 @@
+<view class="page theme-{{theme}}">
+  <!-- 悬浮返回 / 回首页胶囊 -->
+  <view
+    class="nav-back"
+    style="top:{{nav.statusBarHeight + 6}}px"
+    bindtap="onNavBack"
+    hover-class="is-press"
+    hover-stay-time="60"
+  >
+    <text class="nav-back__ico">{{canGoBack ? '‹' : '⌂'}}</text>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view wx:if="{{!activity && loading}}" class="sk-page">
+    <view class="sk sk-hero"></view>
+    <view class="sk-body">
+      <view class="sk sk-title"></view>
+      <view class="sk sk-gauge"></view>
+      <view class="sk-bento">
+        <view class="sk sk-tile"></view>
+        <view class="sk sk-tile"></view>
+        <view class="sk sk-tile"></view>
+        <view class="sk sk-tile"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!activity && !loading}}" class="hint">活动加载失败，请返回重试</view>
+
+  <block wx:if="{{activity}}">
+    <!-- 全幅沉浸海报 -->
+    <view class="hero" style="background:{{activity.gradient}}">
+      <image
+        wx:if="{{activity.cover && !coverFailed}}"
+        class="hero__img"
+        src="{{activity.cover}}"
+        mode="aspectFill"
+        binderror="onCoverError"
+      />
+      <view class="hero__scrim"></view>
+
+      <block wx:if="{{!activity.cover || coverFailed}}">
+        <text class="hero__code">{{activity.categoryCode}}</text>
+        <text class="hero__initial">{{activity.initial}}</text>
+      </block>
+
+      <view class="hero__meta">
+        <view class="hero__chips">
+          <view class="hero-pill hero-pill--status">
+            <view wx:if="{{activity.status === 'signup'}}" class="live-dot"></view>
+            <text>{{activity.statusText}}</text>
+          </view>
+          <text class="hero-pill">{{activity.categoryName}}</text>
+          <text wx:if="{{activity.visibilityText}}" class="hero-pill">{{activity.visibilityText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 上浮大圆角主画布 -->
+    <view class="main">
+      <!-- 标题 + 席位仪表盘 -->
+      <view class="card-block card-block--first">
+        <view class="title">{{activity.title}}</view>
+
+        <view class="gauge">
+          <view class="gauge__head">
+            <view class="gauge__nums">
+              <text class="gauge__count">{{activity.joinCount}}</text>
+              <text class="gauge__cap">人已报名 · {{activity.capacityText}}</text>
+            </view>
+            <text class="gauge__rem">{{activity.remainingText}}</text>
+          </view>
+          <view class="gauge__track">
+            <view
+              class="gauge__fill"
+              style="width:{{activity.capacity > 0 ? activity.percent : (activity.joinCount > 0 ? 40 : 10)}}%; background:{{activity.accentColor}}"
+            ></view>
+          </view>
+        </view>
+
+        <!-- 2x2 Bento 信息网格 -->
+        <view class="bento">
+          <view class="bento__tile">
+            <text class="bento__label">DATE · 活动日期</text>
+            <text class="bento__val">{{activity.startText}}</text>
+          </view>
+          <view class="bento__tile">
+            <text class="bento__label">TIME · 起止时段</text>
+            <text class="bento__val">{{activity.clockText}}</text>
+          </view>
+          <view class="bento__tile bento__tile--wide">
+            <text class="bento__label">LOCATION · 活动地点</text>
+            <text class="bento__val">{{activity.location || '地点待定'}}</text>
+          </view>
+          <view class="bento__tile">
+            <text class="bento__label">DEADLINE · 截止</text>
+            <text class="bento__val bento__val--sm">{{activity.deadlineText}}</text>
+          </view>
+          <view class="bento__tile">
+            <text class="bento__label">HOST · 主办方</text>
+            <text class="bento__val bento__val--sm">{{activity.organizer || activity.creatorName || '—'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 活动介绍 -->
+      <view class="card-block">
+        <view class="sec__head">
+          <view class="sec__title-wrap">
+            <view class="sec__bar" style="background:{{activity.accentColor}}"></view>
+            <text class="sec__title">活动详情</text>
+          </view>
+        </view>
+        <text class="desc">{{activity.description || '主办方还没有填写活动介绍。'}}</text>
+      </view>
+
+      <!-- 参加的人（阵容墙） -->
+      <view class="card-block">
+        <view class="sec__head">
+          <view class="sec__title-wrap">
+            <view class="sec__bar" style="background:#10B981"></view>
+            <text class="sec__title">同行伙伴</text>
+            <text class="sec__count">{{participantTotal}}</text>
+          </view>
+          <view
+            class="sec__more"
+            bindtap="goParticipants"
+            hover-class="is-press"
+            hover-stay-time="60"
+          >全部名单 →</view>
+        </view>
+
+        <view wx:if="{{participants.length}}" class="avatars">
+          <view
+            wx:for="{{participants}}"
+            wx:key="_id"
+            class="avatars__item"
+            style="animation-delay:{{index * 55}}ms"
+          >
+            <image
+              wx:if="{{item.avatarUrl}}"
+              class="avatars__img"
+              src="{{item.avatarUrl}}"
+              mode="aspectFill"
+              lazy-load
+              data-index="{{index}}"
+              binderror="onParticipantAvatarError"
+            />
+            <view wx:else class="avatars__img avatars__img--text">{{item.initial}}</view>
+            <text class="avatars__name ellipsis">{{item.name}}</text>
+          </view>
+        </view>
+
+        <view wx:else class="avatars__empty">还没有人报名，来抢占第一个席位吧</view>
+      </view>
+
+      <!-- 撕票式活动社群通行证 -->
+      <view wx:if="{{activity.groupType !== 'none'}}" class="card-block">
+        <view class="sec__head">
+          <view class="sec__title-wrap">
+            <view class="sec__bar" style="background:#FF5A36"></view>
+            <text class="sec__title">{{activity.groupType === 'qrcode' ? '活动微信群' : '活动群聊'}}</text>
+          </view>
+          <text class="pass-state {{joined || isCreator ? 'pass-state--on' : ''}}">
+            {{joined || isCreator ? '已解锁' : '报名解锁'}}
+          </text>
+        </view>
+
+        <block wx:if="{{joined || isCreator}}">
+          <view
+            wx:if="{{activity.groupType === 'chat'}}"
+            class="vip-entry"
+            bindtap="goChat"
+            hover-class="is-press"
+            hover-stay-time="60"
+          >
+            <view class="vip-entry__badge">CHAT</view>
+            <view class="vip-entry__main">
+              <view class="vip-entry__title">进入活动专属群聊</view>
+              <view class="vip-entry__desc">报名伙伴都在这里，消息实时刷新</view>
+            </view>
+            <view class="vip-entry__go">进入 →</view>
+          </view>
+
+          <view
+            wx:else
+            class="vip-entry"
+            bindtap="previewQrcode"
+            hover-class="is-press"
+            hover-stay-time="60"
+          >
+            <view class="vip-entry__badge">QR</view>
+            <view class="vip-entry__main">
+              <view class="vip-entry__title">扫码加入活动微信群</view>
+              <view class="vip-entry__desc">点击预览二维码，长按识别入群</view>
+            </view>
+            <view class="vip-entry__go">查看 →</view>
+          </view>
+        </block>
+
+        <view wx:else class="vip-locked">
+          <view class="vip-locked__tag">LOCKED PASS</view>
+          <view class="vip-locked__text">
+            报名成功后自动解锁{{activity.groupType === 'qrcode' ? '微信群二维码' : '活动专属群聊'}}；报名前有疑问可点底部「咨询」直接联系发起人
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 悬浮毛玻璃底部操作坞 -->
+    <view class="dock-wrap">
+      <view class="dock">
+        <view
+          wx:if="{{isCreator}}"
+          class="dock__side"
+          bindtap="goParticipants"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >
+          <view class="dock__orb">
+            <text class="dock__ico">名</text>
+          </view>
+          <text class="dock__label">名单</text>
+        </view>
+
+        <view
+          class="dock__side"
+          bindtap="goInquiry"
+          hover-class="is-press"
+          hover-stay-time="60"
+        >
+          <view class="dock__orb dock__orb--chat">
+            <text class="dock__ico">聊</text>
+            <text wx:if="{{inquiryUnread > 0}}" class="dock__badge">
+              {{inquiryUnread > 99 ? '99+' : inquiryUnread}}
+            </text>
+          </view>
+          <text class="dock__label">咨询</text>
+        </view>
+
+        <button
+          wx:if="{{joined && activity.canCancel}}"
+          class="btn btn-ghost dock__cta"
+          bindtap="cancelJoin"
+          hover-class="is-press-btn"
+        >
+          已报名 · 取消报名
+        </button>
+        <button wx:elif="{{joined}}" class="btn btn-primary btn-disabled dock__cta">已报名</button>
+        <button
+          wx:elif="{{activity.canJoin}}"
+          class="btn btn-primary dock__cta"
+          bindtap="openForm"
+          hover-class="is-press-btn"
+        >立即报名参加</button>
+        <button wx:else class="btn btn-primary btn-disabled dock__cta">{{activity.statusText}}</button>
+      </view>
+    </view>
+
+    <!-- 弹簧抽屉报名弹层 -->
+    <view wx:if="{{showForm}}" class="mask" bindtap="closeForm">
+      <view class="drawer" catchtap="noop">
+        <view class="drawer__handle"></view>
+        <view class="drawer__head">
+          <view>
+            <text class="drawer__title">填写报名凭证</text>
+            <view class="drawer__tip">报名成功后可在「我的 - 我报名的」随时查看</view>
+          </view>
+          <view
+            class="drawer__close"
+            bindtap="closeForm"
+            hover-class="is-press"
+            hover-stay-time="60"
+          >×</view>
+        </view>
+
+        <view class="field">
+          <text class="field__label">姓名 <text class="req">*</text></text>
+          <input
+            class="field__input"
+            value="{{form.name}}"
+            data-field="name"
+            bindinput="onField"
+            placeholder="请输入真实姓名或常用称呼"
+            placeholder-class="ph"
+            maxlength="20"
+          />
+        </view>
+
+        <view class="field">
+          <text class="field__label">手机号（仅主办方可见）</text>
+          <input
+            class="field__input"
+            type="number"
+            value="{{form.phone}}"
+            data-field="phone"
+            bindinput="onField"
+            placeholder="选填，方便活动变动时联系你"
+            placeholder-class="ph"
+            maxlength="11"
+          />
+        </view>
+
+        <view class="field">
+          <text class="field__label">备注（仅主办方可见）</text>
+          <textarea
+            class="field__textarea"
+            value="{{form.remark}}"
+            data-field="remark"
+            bindinput="onField"
+            placeholder="选填，比如同行人数、饮食禁忌"
+            placeholder-class="ph"
+            maxlength="100"
+            auto-height
+          />
+        </view>
+
+        <button
+          class="btn btn-primary drawer__submit {{submitting ? 'btn-disabled' : ''}}"
+          bindtap="submit"
+          hover-class="{{submitting ? 'none' : 'is-press-btn'}}"
+        >
+          {{submitting ? '正在锁定席位…' : '确认报名'}}
+        </button>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index"
+  },
+  "navigationBarTitleText": "同行伙伴",
+  "navigationBarBackgroundColor": "#FFE066",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFE066",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

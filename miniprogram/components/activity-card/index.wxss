@@ -1,0 +1,438 @@
+.pass {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 34rpx;
+  border: 3.5rpx solid #18181B;
+  box-shadow: 8rpx 8rpx 0 #18181B;
+  overflow: hidden;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+}
+
+.pass--hover {
+  transform: translate3d(4rpx, 4rpx, 0);
+  box-shadow: 4rpx 4rpx 0 #18181B;
+}
+
+.pass--hover .stub__arrow {
+  transform: translateX(6rpx);
+}
+
+/* ---------- 顶部海报画框 ---------- */
+.stage {
+  position: relative;
+  height: 248rpx;
+  margin: 18rpx 18rpx 0;
+  border-radius: 24rpx;
+  border: 3rpx solid #18181B;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.08) 0%, rgba(24, 24, 27, 0.02) 48%, rgba(24, 24, 27, 0.42) 100%);
+}
+
+.stage__watermark {
+  position: absolute;
+  right: 24rpx;
+  bottom: 44rpx;
+  font-size: 96rpx;
+  font-weight: 900;
+  letter-spacing: 6rpx;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.stage__initial {
+  font-size: 110rpx;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.34);
+}
+
+/* 左上黑框白底日历牌 */
+.date-pill {
+  position: absolute;
+  left: 16rpx;
+  top: 16rpx;
+  min-width: 78rpx;
+  padding: 10rpx 14rpx;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+  border: 2.5rpx solid #18181B;
+  box-shadow: 4rpx 4rpx 0 #18181B;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.date-pill__month {
+  font-size: 18rpx;
+  font-weight: 800;
+  color: #FF4D2E;
+}
+
+.date-pill__day {
+  margin-top: 4rpx;
+  font-size: 32rpx;
+  font-weight: 900;
+  color: #18181B;
+}
+
+/* 右上高饱和黑框状态胶囊 */
+.status-pill {
+  position: absolute;
+  right: 16rpx;
+  top: 16rpx;
+  display: inline-flex;
+  align-items: center;
+  height: 44rpx;
+  padding: 0 18rpx;
+  border-radius: 22rpx;
+  background: #00B86B;
+  border: 2.5rpx solid #18181B;
+  box-shadow: 3rpx 3rpx 0 #18181B;
+  color: #FFFFFF;
+  font-size: 21rpx;
+  font-weight: 800;
+}
+
+.status-pill--full {
+  background: #FF4D2E;
+}
+
+.status-pill--ended,
+.status-pill--closed {
+  background: #FFFFFF;
+  color: #52525B;
+}
+
+.live-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: #FFE066;
+  border: 2rpx solid #18181B;
+  animation: liveBlink 1.8s infinite ease-in-out;
+}
+
+/* 底部黑框白底标签 */
+.stage__bottom {
+  position: absolute;
+  left: 16rpx;
+  right: 16rpx;
+  bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stage__chips {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.glass-chip {
+  height: 38rpx;
+  padding: 0 14rpx;
+  border-radius: 19rpx;
+  background: #FFFFFF;
+  border: 2.5rpx solid #18181B;
+  color: #18181B;
+  font-size: 20rpx;
+  font-weight: 800;
+  line-height: 34rpx;
+}
+
+.dist-chip {
+  height: 38rpx;
+  padding: 0 16rpx;
+  border-radius: 19rpx;
+  background: #FFE066;
+  border: 2.5rpx solid #18181B;
+  color: #18181B;
+  font-size: 20rpx;
+  font-weight: 800;
+  line-height: 34rpx;
+}
+
+/* ---------- 票面正文 ---------- */
+.body {
+  padding: 24rpx 28rpx 18rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 1.38;
+  color: #18181B;
+}
+
+.meta {
+  margin-top: 14rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.meta__item {
+  display: flex;
+  align-items: center;
+}
+
+.meta__dot {
+  flex-shrink: 0;
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 14rpx;
+  border-radius: 50%;
+  border: 2rpx solid #18181B;
+}
+
+.meta__dot--time {
+  background: #00B86B;
+}
+
+.meta__dot--loc {
+  background: #2B59FF;
+}
+
+.meta__text {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #3F3F46;
+}
+
+/* ---------- 票券裁切打孔线 ---------- */
+.divider {
+  position: relative;
+  height: 30rpx;
+  display: flex;
+  align-items: center;
+}
+
+.divider__notch {
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  background: #FFE066;
+  border: 3rpx solid #18181B;
+}
+
+.divider__notch--l {
+  left: -17rpx;
+}
+
+.divider__notch--r {
+  right: -17rpx;
+}
+
+.divider__dash {
+  flex: 1;
+  margin: 0 26rpx;
+  border-top: 3rpx dashed rgba(24, 24, 27, 0.25);
+}
+
+/* ---------- 票根底部 ---------- */
+.stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 28rpx 26rpx;
+}
+
+.stub__left {
+  flex: 1;
+  min-width: 0;
+  margin-right: 24rpx;
+}
+
+.stub__nums {
+  display: flex;
+  align-items: baseline;
+}
+
+.stub__count {
+  font-size: 32rpx;
+  font-weight: 900;
+  color: #18181B;
+}
+
+.stub__cap {
+  margin-left: 6rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #71717A;
+}
+
+.stub__rem {
+  margin-left: 14rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 12rpx;
+  background: #FFE066;
+  border: 2rpx solid #18181B;
+  font-size: 19rpx;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.bar {
+  margin-top: 12rpx;
+  height: 14rpx;
+  border-radius: 10rpx;
+  background: #F4F4F5;
+  border: 2.5rpx solid #18181B;
+  overflow: hidden;
+}
+
+.bar__fill {
+  height: 100%;
+  border-radius: 6rpx;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 黑框白底按钮（替代原纯黑胶囊） */
+.stub__cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 60rpx;
+  padding: 0 24rpx;
+  border-radius: 30rpx;
+  background: #FFFFFF;
+  border: 3rpx solid #18181B;
+  box-shadow: 4rpx 4rpx 0 #18181B;
+  color: #18181B;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.stub__arrow {
+  margin-left: 8rpx;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 极光光感主题覆盖 ---------- */
+.pass.theme-aurora {
+  border-radius: 36rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.05);
+  box-shadow: 0 14rpx 38rpx rgba(15, 23, 42, 0.06);
+}
+
+.pass.theme-aurora.pass--hover {
+  transform: scale(0.978);
+  box-shadow: 0 6rpx 20rpx rgba(15, 23, 42, 0.08);
+}
+
+.theme-aurora .stage {
+  border: none;
+  border-radius: 26rpx;
+}
+
+.theme-aurora .date-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(15, 23, 42, 0.14);
+}
+
+.theme-aurora .date-pill__month {
+  color: #64748B;
+  font-weight: 600;
+}
+
+.theme-aurora .status-pill {
+  background: rgba(15, 23, 42, 0.62);
+  border: 1rpx solid rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.theme-aurora .status-pill--full {
+  background: rgba(234, 88, 12, 0.86);
+}
+
+.theme-aurora .status-pill--ended,
+.theme-aurora .status-pill--closed {
+  background: rgba(51, 65, 85, 0.72);
+  color: #FFFFFF;
+}
+
+.theme-aurora .live-dot {
+  background: #34D399;
+  border: none;
+  box-shadow: 0 0 12rpx #34D399;
+}
+
+.theme-aurora .glass-chip {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1rpx solid rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.theme-aurora .dist-chip {
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  color: #0F172A;
+}
+
+.theme-aurora .meta__dot {
+  border: none;
+}
+
+.theme-aurora .meta__dot--time {
+  background: #10B981;
+}
+
+.theme-aurora .meta__dot--loc {
+  background: #94A3B8;
+}
+
+.theme-aurora .divider__notch {
+  background: #F5F6F2;
+  border: none;
+  box-shadow: inset 0 2rpx 6rpx rgba(15, 23, 42, 0.05);
+}
+
+.theme-aurora .divider__dash {
+  border-top: 2rpx dashed rgba(15, 23, 42, 0.09);
+}
+
+.theme-aurora .stub__rem {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #059669;
+  font-size: 21rpx;
+}
+
+.theme-aurora .bar {
+  height: 8rpx;
+  background: #EEF2F6;
+  border: none;
+}
+
+.theme-aurora .stub__cta {
+  background: #0F172A;
+  border: none;
+  box-shadow: none;
+  color: #FFFFFF;
+  font-weight: 600;
+}

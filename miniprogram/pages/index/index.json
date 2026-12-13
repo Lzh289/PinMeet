@@ -1,0 +1,12 @@
+{
+  "usingComponents": {
+    "activity-card": "/components/activity-card/index",
+    "empty-state": "/components/empty-state/index"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "探索活动",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFE066",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

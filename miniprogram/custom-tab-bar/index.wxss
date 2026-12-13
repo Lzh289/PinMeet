@@ -1,0 +1,307 @@
+.dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  padding: 0 38rpx calc(22rpx + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.dock {
+  pointer-events: auto;
+  position: relative;
+  height: 114rpx;
+  padding: 0 20rpx;
+  border-radius: 57rpx;
+  background: #FFFFFF;
+  border: 3.5rpx solid #18181B;
+  box-shadow: 8rpx 8rpx 0 #18181B;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dock__item {
+  flex: 1;
+  height: 82rpx;
+  border-radius: 41rpx;
+  border: 2.5rpx solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.dock__item--active {
+  background: #FFE066;
+  border-color: #18181B;
+  box-shadow: 3rpx 3rpx 0 #18181B;
+}
+
+.dock__press {
+  opacity: 0.78;
+}
+
+.dock__label {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #52525B;
+  transition: color 0.2s ease;
+}
+
+.dock__item--active .dock__label {
+  color: #18181B;
+  font-weight: 800;
+}
+
+/* ---------- 纯 CSS 探索罗盘图标 ---------- */
+.ico-explore {
+  position: relative;
+  width: 34rpx;
+  height: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock__item--active .ico-explore {
+  transform: rotate(45deg) scale(1.08);
+}
+
+.ico-explore__ring {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 3.5rpx solid #52525B;
+}
+
+.dock__item--active .ico-explore__ring {
+  border-color: #18181B;
+  background: #FFFFFF;
+}
+
+.ico-explore__needle {
+  position: absolute;
+  width: 11rpx;
+  height: 11rpx;
+  border-radius: 2rpx;
+  transform: rotate(45deg);
+  background: #52525B;
+}
+
+.dock__item--active .ico-explore__needle {
+  background: #2B59FF;
+}
+
+/* ---------- 纯 CSS 个人图标 ---------- */
+.ico-mine-wrap {
+  position: relative;
+  width: 34rpx;
+  height: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ico-mine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock__item--active .ico-mine {
+  transform: scale(1.08);
+}
+
+.ico-mine__head {
+  width: 13rpx;
+  height: 13rpx;
+  border-radius: 50%;
+  border: 3.5rpx solid #52525B;
+}
+
+.ico-mine__body {
+  width: 24rpx;
+  height: 12rpx;
+  margin-top: 3rpx;
+  border-radius: 12rpx 12rpx 4rpx 4rpx;
+  border: 3.5rpx solid #52525B;
+  border-bottom: none;
+}
+
+.dock__item--active .ico-mine__head {
+  border-color: #18181B;
+  background: #2B59FF;
+}
+
+.dock__item--active .ico-mine__body {
+  border-color: #18181B;
+  background: #FFFFFF;
+}
+
+.dock__dot {
+  position: absolute;
+  top: -4rpx;
+  right: -8rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #FF4D2E;
+  border: 2.5rpx solid #18181B;
+  animation: dotPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+
+/* ---------- 中央朱红橙波普发起球（黑框） ---------- */
+.dock__center {
+  position: relative;
+  width: 108rpx;
+  height: 108rpx;
+  margin: 0 22rpx;
+  margin-top: -30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock__orb-press {
+  opacity: 0.85;
+}
+
+.orb__aura {
+  display: none;
+}
+
+.orb {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #FF4D2E;
+  border: 3.5rpx solid #18181B;
+  box-shadow: 0 8rpx 0 #18181B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+}
+
+.dock__center--active .orb {
+  background: #00B86B;
+  transform: rotate(45deg);
+}
+
+.orb__bar {
+  position: absolute;
+  border-radius: 4rpx;
+  background: #FFFFFF;
+}
+
+.orb__bar--h {
+  width: 34rpx;
+  height: 6rpx;
+}
+
+.orb__bar--v {
+  width: 6rpx;
+  height: 34rpx;
+}
+
+/* ---------- 极光光感主题覆盖 ---------- */
+.theme-aurora .dock {
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  border: 1rpx solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20rpx 50rpx rgba(15, 23, 42, 0.12), 0 2rpx 10rpx rgba(15, 23, 42, 0.05);
+}
+
+.theme-aurora .dock__item--active {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.theme-aurora .dock__label {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.theme-aurora .dock__item--active .dock__label {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.theme-aurora .ico-explore__ring {
+  border-color: #94A3B8;
+  background: transparent;
+}
+
+.theme-aurora .dock__item--active .ico-explore__ring {
+  border-color: #0F172A;
+  background: transparent;
+}
+
+.theme-aurora .ico-explore__needle {
+  background: #94A3B8;
+}
+
+.theme-aurora .dock__item--active .ico-explore__needle {
+  background: #10B981;
+}
+
+.theme-aurora .ico-mine__head,
+.theme-aurora .ico-mine__body {
+  border-color: #94A3B8;
+  background: transparent;
+}
+
+.theme-aurora .dock__item--active .ico-mine__head {
+  border-color: #0F172A;
+  background: #0F172A;
+}
+
+.theme-aurora .dock__item--active .ico-mine__body {
+  border-color: #0F172A;
+  background: transparent;
+}
+
+.theme-aurora .dock__dot {
+  background: #FF5A36;
+  border-color: #FFFFFF;
+}
+
+.theme-aurora .orb__aura {
+  display: block;
+  position: absolute;
+  inset: 4rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10B981 0%, #3B82F6 52%, #FF5A36 100%);
+  opacity: 0.45;
+  filter: blur(14rpx);
+}
+
+.theme-aurora .orb {
+  background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+  border: 4rpx solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14rpx 28rpx rgba(15, 23, 42, 0.28);
+}
+
+.theme-aurora .dock__center--active .orb {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+}

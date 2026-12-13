@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "我的",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFE066",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

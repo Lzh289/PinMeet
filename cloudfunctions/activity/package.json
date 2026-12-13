@@ -1,0 +1,9 @@
+{
+  "name": "activity",
+  "version": "1.0.0",
+  "description": "活动发布与报名小程序的后端聚合云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "4.0.2"
+  }
+}

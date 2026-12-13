@@ -1,0 +1,385 @@
+page {
+  /* 高饱和波普海报 + 黑框白底体系 */
+  --bg: #FFE066;
+  --bg-soft: #FFF0A8;
+  --surface: #FFFFFF;
+  --surface-soft: #FFFBEB;
+  --ink: #18181B;
+  --ink-2: #3F3F46;
+  --ink-3: #71717A;
+  --border: #18181B;
+  --cobalt: #2B59FF;
+  --coral: #FF4D2E;
+  --green: #00B86B;
+  --pink: #F02888;
+  --violet: #7C3AED;
+  --danger: #EF4444;
+
+  --radius-xl: 32rpx;
+  --radius-lg: 24rpx;
+  --radius-md: 18rpx;
+
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(24, 24, 27, 0.1) 2rpx, transparent 2rpx);
+  background-size: 28rpx 28rpx;
+  color: var(--ink);
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+view,
+text,
+input,
+textarea,
+button {
+  box-sizing: border-box;
+}
+
+/* ---------- 全局动效关键帧 ---------- */
+@keyframes stickerPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26rpx, 0) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -4rpx, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cardSpringIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26rpx, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes radarPing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -14rpx, 0) rotate(2deg);
+  }
+}
+
+@keyframes popBadge {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes liveBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+}
+
+@keyframes msgPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14rpx, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shapeFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(10rpx, -12rpx, 0) rotate(8deg);
+  }
+}
+
+/* ---------- 实体下压反馈 ---------- */
+.is-press {
+  transform: translate3d(4rpx, 4rpx, 0) !important;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-press-btn {
+  transform: translate3d(4rpx, 4rpx, 0) !important;
+  box-shadow: 2rpx 2rpx 0 #18181B !important;
+}
+
+/* ---------- 通用容器与骨架屏 ---------- */
+.page {
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  border: 3rpx solid var(--border);
+  box-shadow: 8rpx 8rpx 0 #18181B;
+}
+
+.sk {
+  background: linear-gradient(90deg, #F4F4F5 25%, #FFFFFF 50%, #F4F4F5 75%);
+  background-size: 200% 100%;
+  animation: shimmerSweep 1.4s infinite linear;
+  border-radius: 16rpx;
+}
+
+/* ---------- 波普实体按压按钮（朱红橙主按钮 + 黑框白底次按钮） ---------- */
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 94rpx;
+  border-radius: 47rpx;
+  border: 3rpx solid #18181B;
+  font-size: 30rpx;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 1rpx;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+}
+
+.btn-primary {
+  color: #FFFFFF;
+  background: #FF4D2E;
+  box-shadow: 6rpx 6rpx 0 #18181B;
+}
+
+.btn-primary.btn-disabled {
+  color: #71717A;
+  background: #F4F4F5;
+  border-color: #A1A1AA;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  color: #18181B;
+  background: #FFFFFF;
+  border: 3rpx solid #18181B;
+  box-shadow: 6rpx 6rpx 0 #18181B;
+}
+
+button.btn {
+  padding: 0;
+  margin: 0;
+  border: 3rpx solid #18181B;
+  border-radius: 47rpx;
+}
+
+button.btn.btn-disabled {
+  border-color: #A1A1AA;
+}
+
+button.btn::after {
+  border: none;
+}
+
+/* ---------- 文本截断 ---------- */
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ---------- 黑框彩色状态胶囊 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  border: 2.5rpx solid #18181B;
+  font-size: 21rpx;
+  font-weight: 800;
+  letter-spacing: 0.5rpx;
+}
+
+.tag-signup {
+  color: #FFFFFF;
+  background: #00B86B;
+}
+
+.tag-full {
+  color: #FFFFFF;
+  background: #FF4D2E;
+}
+
+.tag-ended,
+.tag-closed {
+  color: #52525B;
+  background: #F4F4F5;
+}
+
+.safe-bottom {
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+/* ================================================================== */
+/* 主题二：极光光感 · 磨砂曜石（.theme-aurora 全局覆盖）                */
+/* ================================================================== */
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(32rpx, -22rpx, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-26rpx, 18rpx, 0) scale(0.94);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+  }
+  35%, 100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
+}
+
+.page.theme-aurora {
+  background-color: #F5F6F2;
+  background-image: none;
+  color: #0F172A;
+}
+
+.theme-aurora .card {
+  background: #FFFFFF;
+  border-radius: 36rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.04);
+  box-shadow: 0 12rpx 36rpx rgba(15, 23, 42, 0.05);
+}
+
+.theme-aurora .btn {
+  height: 96rpx;
+  border-radius: 48rpx;
+  border: none;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.theme-aurora button.btn {
+  border: none;
+}
+
+.theme-aurora .btn-primary {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  box-shadow: 0 14rpx 30rpx rgba(15, 23, 42, 0.24);
+}
+
+.theme-aurora .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: sheenSweep 4.2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.theme-aurora .btn-primary.btn-disabled {
+  color: #94A3B8;
+  background: #E2E8F0;
+  box-shadow: none;
+}
+
+.theme-aurora .btn-primary.btn-disabled::before {
+  display: none;
+}
+
+.theme-aurora .btn-ghost {
+  color: #0F172A;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1rpx solid rgba(15, 23, 42, 0.08);
+  box-shadow: none;
+}
+
+.theme-aurora .is-press {
+  opacity: 0.76;
+  transform: scale(0.97) !important;
+}
+
+.theme-aurora .is-press-btn {
+  opacity: 0.94;
+  transform: scale(0.96) !important;
+  box-shadow: 0 8rpx 20rpx rgba(15, 23, 42, 0.18) !important;
+}
+
+.theme-aurora .tag {
+  border: none;
+  font-weight: 600;
+}
+
+.theme-aurora .tag-signup {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.theme-aurora .tag-full {
+  color: #C2410C;
+  background: rgba(255, 90, 54, 0.14);
+}
+
+.theme-aurora .tag-ended,
+.theme-aurora .tag-closed {
+  color: #64748B;
+  background: rgba(100, 116, 139, 0.12);
+}
